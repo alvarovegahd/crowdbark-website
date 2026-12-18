@@ -175,3 +175,145 @@ footer a:hover {
 @media (max-width: 600px) {
   .paper-title { font-size: 24px; }
 }
+
+/* v1.0 additions */
+.section-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 18px 0 0 0;
+  font-size: 14px;
+}
+
+.section-nav a {
+  color: #333;
+  text-decoration: none;
+  border-bottom: 1px solid #bbb;
+}
+
+.section-nav a:hover {
+  color: #00274c;
+  border-bottom-color: #00274c;
+}
+
+section[id] {
+  scroll-margin-top: 10px;
+}
+
+.content h3 {
+  max-width: 820px;
+  margin: 22px auto 8px auto;
+  text-align: left;
+  font-size: 17px;
+}
+
+.data-note,
+.table-caption {
+  max-width: 820px;
+  margin: 8px auto;
+  font-size: 14px;
+  color: #444;
+  text-align: left;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.paper-table tr.group td {
+  font-weight: bold;
+  padding-top: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.paper-table tr.subhead th {
+  font-weight: normal;
+  font-style: italic;
+  font-size: 13px;
+  color: #555;
+}
+
+.num-table td:not(:first-child),
+.num-table th:not(:first-child),
+.paper-table td.num {
+  text-align: right;
+}
+
+.results-table {
+  font-size: 14px;
+}
+
+.results-table td {
+  vertical-align: top;
+}
+
+.results-table .sd {
+  color: #666;
+  font-size: 12px;
+}
+
+.results-table .enc {
+  display: block;
+  color: #666;
+  font-size: 11px;
+}
+
+.quote-table {
+  max-width: 820px;
+}
+
+.quote-table td {
+  vertical-align: top;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.quote-table td:first-child {
+  white-space: nowrap;
+  color: #333;
+}
+
+.two-col-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 30px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.two-col-list > div {
+  flex: 1;
+  min-width: 280px;
+}
+
+.two-col-list h3 {
+  margin-left: 0;
+}
+
+.two-col-list .paper-list {
+  padding-left: 20px;
+}
+
+.emotion-list {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: left;
+  line-height: 1.7;
+}
+
+.paper-list li {
+  margin-bottom: 4px;
+}
+
+@media (max-width: 600px) {
+  .quote-table td:first-child { white-space: normal; }
+}
+
+.text-table {
+  max-width: 820px;
+}
+
+.text-table td {
+  vertical-align: top;
+}
