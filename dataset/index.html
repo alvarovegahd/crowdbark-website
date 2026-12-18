@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>CrowdBark: A Crowdsourced Multimodal Dataset of Canine Communication with Human-Provided Context</title>
+  <meta name="description" content="CrowdBark: videos of dogs, each annotated by the dog's owner or caretaker with the dog's profile, recording context, perceived emotions and free-text descriptions of intention and scene.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="keywords" content="CrowdBark, dataset, dog communication, animal communication, multimodal, benchmark, NLP">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CrowdBark: A Crowdsourced Multimodal Dataset of Canine Communication">
+  <meta property="og:description" content="Videos of dogs, annotated by their owners and caretakers with context, perceived emotions and intentions.">
+  <link rel="stylesheet" type="text/css" href="../main.css">
+  <link rel="stylesheet" type="text/css" href="paper.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <header class="paper-header">
+      <div class="content">
+        <p class="back-link"><a href="../">&larr; CrowdBark project</a></p>
+        <h1 class="paper-title">CrowdBark: A Crowdsourced Multimodal Dataset of Canine Communication with Human-Provided Context</h1>
+
+        <!-- TODO: confirm paper author list and order. Currently the project team as on the home page. -->
+        <p class="paper-authors">
+          <a href="https://alvarovegahd.github.io/">Álvaro Vega-Hidalgo</a>,
+          <span>Margot Blanco</span>,
+          <span>Katsumi Ibaraki</span>,
+          <a href="https://scholar.google.com/citations?user=mskFSJIAAAAJ&amp;hl=en">Artem Abzaliev</a>,
+          <a href="https://sites.lsa.umich.edu/thore/">Thore Bergman</a>,
+          <a href="https://web.eecs.umich.edu/~mihalcea/">Rada Mihalcea</a>
+        </p>
+        <p class="paper-affiliation">University of Michigan</p>
+        <p class="paper-venue">Under review</p>
+
+        <!-- Links: replace href="#" and remove the "disabled" class once each is available. -->
+        <div class="link-buttons">
+          <a class="link-button disabled" href="#" aria-disabled="true">Paper (PDF)</a>
+          <a class="link-button disabled" href="#" aria-disabled="true">arXiv</a>
+          <a class="link-button disabled" href="#" aria-disabled="true">Dataset</a>
+          <a class="link-button disabled" href="#" aria-disabled="true">Code</a>
+          <a class="link-button" href="#bibtex">BibTeX</a>
+        </div>
+        <p class="links-note">Paper, dataset and code links will be added on release.</p>
+
+        <nav class="section-nav">
+          <a href="#abstract">Abstract</a>
+          <a href="#dataset">Dataset</a>
+          <a href="#questionnaire">Questionnaire</a>
+          <a href="#collection">Collection</a>
+          <a href="#benchmark">Benchmark</a>
+          <a href="#interpretations">Interpretations</a>
+          <a href="#limitations">Limitations</a>
+          <a href="#bibtex">BibTeX</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- TODO: replace with the map figure from the paper (figures/crowdbark_map_column.pdf, Overleaf only). -->
+    <section class="content">
+      <figure class="paper-figure">
+        <img src="img/countries.svg" alt="Bar chart of CrowdBark videos per country of recording, split by Google Form and Prolific">
+        <figcaption>Videos by reported country of recording and collection source. Countries were reported for 711 of 717 videos. Google Form includes volunteer submissions and facility visits.</figcaption>
+      </figure>
+    </section>
+
+    <section class="content" id="abstract">
+      <h2>Abstract</h2>
+      <!-- Abstract from latex/main.tex (branch claude/project-thread-vsn5ma, 717-video build). Update when the paper changes. -->
+      <p class="paper-text">
+        We present CrowdBark, a dataset of 717 videos of 622 dogs from 27 countries, each annotated by the dog's owner or caretaker. Datasets built from web videos describe only what is visible in the clip. CrowdBark contributors also report the dog's profile, the recording context, the emotions they perceive, and, in their own words, what they think the dog is trying to communicate and what was happening around the recording. We define nine prediction tasks from these annotations and evaluate frozen audio and video encoders on splits grouped by dog: the best models exceed a chance baseline on all nine, and combining audio and video gives the best score on eight. We then analyze the free-text answers. About a third of them contain information that a viewer of the clip alone would not have, such as the dog's relationships, routines, or events before the recording. We describe the collection protocol and what we learned from each recruitment channel, and discuss the opportunities and limits of studying such data with current AI methods.
+      </p>
+    </section>
+
+    <section class="content">
+      <h2>Contributions</h2>
+      <ul class="paper-list">
+        <li><b>Dataset.</b> 717 videos of 622 dogs from 27 countries, each annotated by the dog's owner or caretaker.</li>
+        <li><b>Benchmark.</b> Nine prediction tasks from the annotations; frozen audio and video encoders, splits grouped by dog.</li>
+        <li><b>Analysis of human interpretations.</b> Knowledge sources, attributed goals and mental states, and hedging in the free-text answers.</li>
+        <li><b>Collection protocol.</b> Three recruitment channels compared, with the checks used to reject videos.</li>
+      </ul>
+    </section>
+
+    <section class="content" id="dataset">
+      <h2>Dataset</h2>
+      <p class="data-note">Numbers below are from the 717 videos approved as of December 2026. Collection through Prolific is ongoing; later submissions will be added in a future release.</p>
+      <div class="table-wrap">
+      <table class="paper-table num-table">
+        <thead>
+          <tr><th></th><th>Volunteers</th><th>Boarding facility</th><th>Prolific</th><th>Total</th></tr>
+          <tr class="subhead"><th></th><th>n = 43</th><th>n = 67</th><th>n = 607</th><th>n = 717</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group"><td colspan="5">Corpus</td></tr>
+          <tr><td>Distinct dogs<sup>&dagger;</sup></td><td>18</td><td>18</td><td>586</td><td>622</td></tr>
+          <tr><td>Distinct breed labels</td><td>16</td><td>15</td><td>175</td><td>186</td></tr>
+          <tr><td>Countries</td><td>4</td><td>1</td><td>26</td><td>27</td></tr>
+          <tr class="group"><td colspan="5">Dog demographics (% of videos)</td></tr>
+          <tr><td>Male<sup>&Dagger;</sup></td><td>60.5</td><td>64.2</td><td>56.7</td><td>57.6</td></tr>
+          <tr><td>Neutered / spayed<sup>&Dagger;</sup></td><td>83.7</td><td>98.5</td><td>52.4</td><td>58.9</td></tr>
+          <tr><td>Mixed or unknown breed</td><td>25.6</td><td>41.8</td><td>24.7</td><td>26.4</td></tr>
+          <tr><td>Age: puppy (0&ndash;1 y)</td><td>7.0</td><td>17.9</td><td>13.0</td><td>13.1</td></tr>
+          <tr><td>Age: young adult (1&ndash;3 y)</td><td>18.6</td><td>16.4</td><td>30.1</td><td>28.2</td></tr>
+          <tr><td>Age: adult (3&ndash;7 y)</td><td>69.8</td><td>31.3</td><td>36.4</td><td>37.9</td></tr>
+          <tr><td>Age: senior (&gt;7 y)</td><td>4.7</td><td>34.3</td><td>20.4</td><td>20.8</td></tr>
+          <tr class="group"><td colspan="5">Recording context (% of videos)</td></tr>
+          <tr><td>Indoor</td><td>69.8</td><td>100.0</td><td>62.4</td><td>66.4</td></tr>
+          <tr><td>Outdoor</td><td>25.6</td><td>0.0</td><td>35.4</td><td>31.5</td></tr>
+          <tr><td>Morning</td><td>18.6</td><td>100.0</td><td>37.1</td><td>41.8</td></tr>
+          <tr><td>Afternoon</td><td>32.6</td><td>0.0</td><td>29.0</td><td>26.5</td></tr>
+          <tr><td>Evening / night</td><td>48.8</td><td>0.0</td><td>33.9</td><td>31.7</td></tr>
+          <tr><td>Named relationship to another dog</td><td>32.6</td><td>74.6</td><td>47.6</td><td>49.2</td></tr>
+          <tr class="group"><td colspan="5">Primary activity (% of videos)</td></tr>
+          <tr><td>Vocalizing only</td><td>37.2</td><td>28.4</td><td>34.8</td><td>34.3</td></tr>
+          <tr><td>Interacting only</td><td>25.6</td><td>61.2</td><td>28.7</td><td>31.5</td></tr>
+          <tr><td>Both</td><td>34.9</td><td>10.4</td><td>33.9</td><td>31.8</td></tr>
+          <tr><td>Other</td><td>2.3</td><td>0.0</td><td>2.6</td><td>2.4</td></tr>
+          <tr class="group"><td colspan="5">Annotations and free text</td></tr>
+          <tr><td>Mean personality traits / video</td><td>3.21</td><td>2.46</td><td>3.13</td><td>3.07</td></tr>
+          <tr><td>Mean emotion labels / video</td><td>1.70</td><td>1.82</td><td>2.06</td><td>2.02</td></tr>
+          <tr><td>Multi-label emotion videos (%)</td><td>62.8</td><td>64.2</td><td>64.1</td><td>64.0</td></tr>
+          <tr><td>Mean intention length (tokens)</td><td>14.0</td><td>15.6</td><td>18.7</td><td>18.1</td></tr>
+          <tr><td>Mean context length (tokens)</td><td>24.5</td><td>19.5</td><td>24.0</td><td>23.6</td></tr>
+          <tr><td>Free-text vocabulary size</td><td>423</td><td>316</td><td>3,168</td><td>3,290</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="table-caption"><sup>&dagger;</sup>Distinct dogs counted by normalized name and breed. <sup>&Dagger;</sup>Sex and neuter/spay percentages exclude missing Prolific responses (n = 600 and 573). Indoor and outdoor do not sum to 100 where contributors chose another option.</p>
+
+      <h3>Perceived emotions</h3>
+      <ul class="paper-list">
+        <li>Most frequent labels: Excited/Playful (52.0%), Happy/Joyful (45.0%), Curious/Interested (25.0%).</li>
+        <li>Most frequent exact combination: Happy/Joyful + Excited/Playful, in 127 videos (17.7%).</li>
+        <li>Seven of the 15 categories each appear in fewer than 5% of videos.</li>
+        <li>Most common interaction types: play (299 videos) and greeting (222), among 534 videos with a listed type.</li>
+      </ul>
+
+      <h3>Free-text examples</h3>
+      <div class="table-wrap">
+      <table class="paper-table quote-table">
+        <thead>
+          <tr><th>What the caretaker adds</th><th>Response</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Weighing two explanations</td><td>&ldquo;Since her other owner has a motorcycle, she may have thought it was her, although I'm not sure&mdash;I don't really think so. It was also already time for her walk, so I think she was indicating that she wanted to go outside and took advantage of the noise to communicate it.&rdquo;</td></tr>
+          <tr><td>The dog's history</td><td>&ldquo;{dog name} has liver issues so he can't hold his bladder for too long. He has figured out a way to indicate to humans his need to potty by pawing the door.&rdquo;</td></tr>
+          <tr><td>Events before the clip</td><td>&ldquo;Spends time in the tethered in farm to deter monkeys from damaging the crop [&hellip;] So when feeding, He is utilizing this time and is not happy with the distraction.&rdquo;</td></tr>
+          <tr><td>Correcting what the clip suggests</td><td>&ldquo;Sounds like he is scared but I promise he isn't!&rdquo;</td></tr>
+          <tr><td>Street dogs</td><td>&ldquo;She is scared that i would beat her while taking the food.&rdquo;</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="table-caption">Quoted verbatim with names replaced. Each adds information that is not available from the clip alone.</p>
+    </section>
+
+    <section class="content" id="questionnaire">
+      <h2>Questionnaire</h2>
+      <p class="data-note">Fields shared by the Google Form and the Prolific (Qualtrics) survey.</p>
+      <div class="two-col-list">
+        <div>
+          <h3>About the dog</h3>
+          <ul class="paper-list">
+            <li>Name (replaced in released text)</li>
+            <li>Breed (free text)</li>
+            <li>Age band: puppy, young adult, adult, senior</li>
+            <li>Sex; neutered or spayed</li>
+            <li>Personality (multi-select): focused, energetic, friendly with people, friendly with dogs, shy or insecure, persistent, dominant or protective, other</li>
+          </ul>
+        </div>
+        <div>
+          <h3>About the video</h3>
+          <ul class="paper-list">
+            <li>Indoor / outdoor; time of day; country</li>
+            <li>Primary activity: vocalizing, interacting, both, other</li>
+            <li>Interaction partner and type (dog or human; play, conflict, greeting, following instructions)</li>
+            <li>Relationship to another dog, if present</li>
+            <li>Free text: <i>What do you think your dog is trying to communicate?</i></li>
+            <li>Free text: <i>Briefly describe the context of the scene.</i></li>
+          </ul>
+        </div>
+      </div>
+      <h3>Emotion categories (multi-select)</h3>
+      <p class="emotion-list">
+        Happy / Joyful &middot; Excited / Playful / Amused &middot; Tired / Sleepy &middot; Sad &middot; Angry / Irritated &middot; Fearful / Startled &middot; Anxious / Nervous &middot; Confused / Uncertain &middot; Disappointed / Let Down &middot; Submissive / Appeasing &middot; Affectionate / Loving / Empathetic &middot; Guilty / Ashamed / Embarrassed &middot; Curious / Interested &middot; Jealous / Envious &middot; In Pain / Unwell &middot; Other
+      </p>
+      <p class="data-note">Each category was shown with brief behavioral examples. Emotion and intention answers are contributors' interpretations, not measurements of the dog's internal state.</p>
+    </section>
+
+    <section class="content" id="collection">
+      <h2>Collection</h2>
+      <div class="table-wrap">
+      <table class="paper-table text-table">
+        <thead>
+          <tr><th>Channel</th><th>Who annotates</th><th>Videos</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Volunteer submissions (Google Form)</td><td>Owner</td><td class="num">43</td><td>Acquaintances, flyers, Facebook posts and a paid ad; few submissions for the effort</td></tr>
+          <tr><td>Boarding facility visit (Google Form)</td><td>Staff, entered by a researcher</td><td class="num">67</td><td>18 dogs in one visit; recorder was a stranger to the dogs</td></tr>
+          <tr><td>Paid crowdsourcing (Prolific, Qualtrics)</td><td>Owner or caretaker</td><td class="num">607</td><td>Eight studies; five targeted the UK, South Africa, Australia, India and Brazil</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3>Quality checks</h3>
+      <ul class="paper-list">
+        <li>Prolific contributors wave a hand at the start of the video to show they recorded it.</li>
+        <li>Every video manually reviewed by a researcher.</li>
+        <li>Rejected: social-media watermarks, music or sound edited over the audio, likely AI-generated videos.</li>
+        <li>Rejected: discrepancies between video and answers (different dog name, clearly wrong breed, events not in the video).</li>
+      </ul>
+    </section>
+
+    <section class="content" id="benchmark">
+      <h2>Benchmark</h2>
+      <ul class="paper-list">
+        <li>Encoders (frozen): 8 audio (AST, CLAP-F, CLAP-G, HuBERT-L, wav2vec2-B, wav2vec2-L, Whisper-L, Whisper-S), 3 visual (CLIP-L, DINOv2-B, SigLIP-B), and all 24 audio&ndash;video pairs.</li>
+        <li>Probe: logistic regression on each clip's embedding.</li>
+        <li>Evaluation: 5-fold cross-validation grouped by dog, 5 seeds; classes with fewer than 5 distinct dogs excluded.</li>
+        <li>Valence is derived from the selected emotions: positive, negative, or mixed/neutral.</li>
+      </ul>
+      <div class="table-wrap">
+      <table class="paper-table num-table results-table">
+        <thead>
+          <tr><th>Task</th><th>Clips / dogs</th><th><i>K</i></th><th>Majority</th><th>Chance</th><th>Best audio</th><th>Best video</th><th>Best audio + video</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group"><td colspan="8">Dog traits and recording</td></tr>
+          <tr><td>Breed type</td><td>714 / 619</td><td>2</td><td>38.6</td><td>48.7 <span class="sd">&plusmn;2.4</span></td><td>56.3 <span class="sd">&plusmn;0.9</span><span class="enc">Whisper-S</span></td><td>69.6 <span class="sd">&plusmn;1.0</span><span class="enc">CLIP-L</span></td><td><b>70.4</b> <span class="sd">&plusmn;1.0</span><span class="enc">w2v2-B + CLIP-L</span></td></tr>
+          <tr><td>Age</td><td>714 / 619</td><td>4</td><td>13.8</td><td>24.9 <span class="sd">&plusmn;1.4</span></td><td>28.6 <span class="sd">&plusmn;0.9</span><span class="enc">CLAP-G</span></td><td>44.6 <span class="sd">&plusmn;1.7</span><span class="enc">CLIP-L</span></td><td><b>45.1</b> <span class="sd">&plusmn;0.7</span><span class="enc">Whisper-L + CLIP-L</span></td></tr>
+          <tr><td>Sex</td><td>707 / 612</td><td>2</td><td>36.5</td><td>49.9 <span class="sd">&plusmn;1.5</span></td><td>51.3 <span class="sd">&plusmn;0.8</span><span class="enc">CLAP-G</span></td><td>54.1 <span class="sd">&plusmn;1.0</span><span class="enc">CLIP-L</span></td><td><b>54.2</b> <span class="sd">&plusmn;1.5</span><span class="enc">Whisper-S + CLIP-L</span></td></tr>
+          <tr><td>Region</td><td>688 / 599</td><td>6</td><td>7.1</td><td>15.8 <span class="sd">&plusmn;1.9</span></td><td>43.6 <span class="sd">&plusmn;1.5</span><span class="enc">Whisper-L</span></td><td>67.1 <span class="sd">&plusmn;0.9</span><span class="enc">CLIP-L</span></td><td><b>68.3</b> <span class="sd">&plusmn;0.9</span><span class="enc">AST + CLIP-L</span></td></tr>
+          <tr class="group"><td colspan="8">Clip behavior</td></tr>
+          <tr><td>Activity</td><td>697 / 604</td><td>3</td><td>18.2</td><td>33.4 <span class="sd">&plusmn;1.7</span></td><td>49.0 <span class="sd">&plusmn;1.1</span><span class="enc">CLAP-F</span></td><td>47.9 <span class="sd">&plusmn;0.8</span><span class="enc">CLIP-L</span></td><td><b>55.2</b> <span class="sd">&plusmn;2.0</span><span class="enc">CLAP-F + CLIP-L</span></td></tr>
+          <tr><td>Interaction partner</td><td>532 / 473</td><td>3</td><td>29.1</td><td>32.2 <span class="sd">&plusmn;2.5</span></td><td>37.4 <span class="sd">&plusmn;1.5</span><span class="enc">w2v2-L</span></td><td>44.8 <span class="sd">&plusmn;1.3</span><span class="enc">CLIP-L</span></td><td><b>48.0</b> <span class="sd">&plusmn;1.0</span><span class="enc">CLAP-F + CLIP-L</span></td></tr>
+          <tr><td>Interaction type<sup>*</sup></td><td>532 / 473</td><td>4</td><td>18.0</td><td>37.4 <span class="sd">&plusmn;1.1</span></td><td>48.3 <span class="sd">&plusmn;0.8</span><span class="enc">Whisper-S</span></td><td>46.9 <span class="sd">&plusmn;1.8</span><span class="enc">CLIP-L</span></td><td><b>51.2</b> <span class="sd">&plusmn;0.9</span><span class="enc">Whisper-S + CLIP-L</span></td></tr>
+          <tr><td>Emotion<sup>*</sup></td><td>702 / 608</td><td>15</td><td>4.6</td><td>13.0 <span class="sd">&plusmn;0.8</span></td><td><b>19.9</b> <span class="sd">&plusmn;1.2</span><span class="enc">Whisper-S</span></td><td>18.2 <span class="sd">&plusmn;0.7</span><span class="enc">CLIP-L</span></td><td>19.8 <span class="sd">&plusmn;0.8</span><span class="enc">Whisper-S + CLIP-L</span></td></tr>
+          <tr><td>Valence</td><td>702 / 608</td><td>3</td><td>24.4</td><td>33.3 <span class="sd">&plusmn;2.5</span></td><td>41.1 <span class="sd">&plusmn;1.0</span><span class="enc">Whisper-S</span></td><td>42.7 <span class="sd">&plusmn;1.0</span><span class="enc">CLIP-L</span></td><td><b>46.0</b> <span class="sd">&plusmn;0.9</span><span class="enc">Whisper-S + CLIP-L</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="table-caption">Macro-F1 (%, mean &plusmn; SD over five seeds of five-fold cross-validation grouped by dog). <i>K</i>: classes or labels retained. <sup>*</sup>Multi-label. Each modality column reports the highest mean over eight audio encoders, three visual encoders or 24 audio&ndash;video pairs.</p>
+      <ul class="paper-list">
+        <li>All nine tasks above chance; audio + video best on eight.</li>
+        <li>Visual encoders lead on breed type, age and sex; sex stays close to chance.</li>
+        <li>Emotion is the hardest task (19.9 vs. 13.0 chance, 15 labels).</li>
+        <li>Region is confounded with collection source: 94 of 128 North American clips came through the Google Form.</li>
+      </ul>
+    </section>
+
+    <section class="content" id="interpretations">
+      <h2>Human interpretations</h2>
+      <p class="data-note">Preliminary. All 1,434 intention and scene answers, coded by language models (Claude Opus 5.5, Gemini 3.1 Pro, GPT-6.3 Astra); agreement is between models, not yet validated against human coders.</p>
+      <ul class="paper-list">
+        <li><b>Knowledge beyond the clip.</b> 35.5% of answers mention at least one thing a stranger watching the clip would not know: social relationships (10.9%), events just before the recording (10.5%), habitual reactions (9.9%), personality and preferences (9.1%), role in the household, routine, dog-specific signals, life history or health.</li>
+        <li><b>Goals.</b> Intention answers attribute a goal in 62.5%, a means in 27.8%, an explicit choice in &lt;1% (&kappa; = 0.88&ndash;0.90 for goal).</li>
+        <li><b>Mental-state depth.</b> Intention answers: 84.7% a single state, 7.3% behavior only, 6.4% a nested state. Scene answers: 43.7% behavior only.</li>
+        <li><b>Hedging.</b> 12.9% of answers hedge or give alternative readings; 28.6% among volunteers vs. 11.9% on Prolific.</li>
+        <li><b>Shortcut check.</b> Dog's sex is predicted from intention text at 84.8 macro-F1; after masking names and pronouns, 50.8, within the permutation baseline.</li>
+      </ul>
+    </section>
+
+    <section class="content" id="limitations">
+      <h2>Limitations and ethics</h2>
+      <ul class="paper-list">
+        <li>One annotator per clip; no human agreement on the same clip.</li>
+        <li>At the boarding facility, staff rather than owners answered.</li>
+        <li>Most videos come from paid Prolific participants, recruited in country-targeted studies.</li>
+        <li>Linear probes only; best scores are maxima over several encoders.</li>
+        <li>Contributors were asked not to include human faces or private conversations; names are replaced in quoted text.</li>
+        <li>Filming at facilities only with their permission, avoiding staff faces and voices.</li>
+      </ul>
+    </section>
+
+    <section class="content" id="bibtex">
+      <h2>BibTeX</h2>
+      <!-- Placeholder entry; replace with the published citation. -->
+      <div class="bibtex-box">
+        <button class="copy-button" type="button" id="copy-bibtex">Copy</button>
+<pre id="bibtex-text">@misc{crowdbark2026,
+  title  = {CrowdBark: A Crowdsourced Multimodal Dataset of Canine
+            Communication with Human-Provided Context},
+  author = {Vega-Hidalgo, {\'A}lvaro and Blanco, Margot and Ibaraki, Katsumi
+            and Abzaliev, Artem and Bergman, Thore and Mihalcea, Rada},
+  year   = {2026},
+  note   = {Under review}
+}</pre>
+      </div>
+    </section>
+
+    <footer>
+      <div class="content">
+        <p><a href="../">CrowdBark project page</a></p>
+      </div>
+      <div class="um-vertical">
+        <img id="um-vertical" src="../img/um-vertical.png" alt="University of Michigan logo">
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('copy-bibtex').addEventListener('click', function () {
+      var btn = this;
+      navigator.clipboard.writeText(document.getElementById('bibtex-text').textContent).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+      });
+    });
+  </script>
+</body>
+
+</html>
