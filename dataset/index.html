@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>CrowdBark: A Crowdsourced Multimodal Dataset of Canine Communication with Human-Provided Context</title>
+  <meta name="description" content="CrowdBark dataset paper: videos of dog communication, each annotated by the dog's owner or caretaker with the dog's profile, recording context, perceived emotions and free-text descriptions.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="keywords" content="CrowdBark, dataset, dog communication, animal communication, multimodal, benchmark, NLP">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CrowdBark: A Crowdsourced Multimodal Dataset of Canine Communication">
+  <meta property="og:description" content="Videos of dogs, annotated by their owners and caretakers with context, perceived emotions and intentions.">
+  <link rel="stylesheet" type="text/css" href="../main.css">
+  <link rel="stylesheet" type="text/css" href="paper.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <header class="paper-header">
+      <div class="content">
+        <p class="back-link"><a href="../">&larr; CrowdBark project</a></p>
+        <h1 class="paper-title">CrowdBark: A Crowdsourced Multimodal Dataset of Canine Communication with Human-Provided Context</h1>
+
+        <!-- TODO: confirm paper author list and order. Currently the project team as on the home page. -->
+        <p class="paper-authors">
+          <a href="https://alvarovegahd.github.io/">Álvaro Vega-Hidalgo</a>,
+          <span>Margot Blanco</span>,
+          <span>Katsumi Ibaraki</span>,
+          <a href="https://scholar.google.com/citations?user=mskFSJIAAAAJ&amp;hl=en">Artem Abzaliev</a>,
+          <a href="https://sites.lsa.umich.edu/thore/">Thore Bergman</a>,
+          <a href="https://web.eecs.umich.edu/~mihalcea/">Rada Mihalcea</a>
+        </p>
+        <p class="paper-affiliation">University of Michigan</p>
+        <p class="paper-venue">Under review</p>
+
+        <!-- Links: replace href="#" and remove the "disabled" class once each is available. -->
+        <div class="link-buttons">
+          <a class="link-button disabled" href="#" aria-disabled="true">Paper (PDF)</a>
+          <a class="link-button disabled" href="#" aria-disabled="true">arXiv</a>
+          <a class="link-button disabled" href="#" aria-disabled="true">Dataset</a>
+          <a class="link-button disabled" href="#" aria-disabled="true">Code</a>
+          <a class="link-button" href="#bibtex">BibTeX</a>
+        </div>
+        <p class="links-note">Paper, dataset and code links will be added on release.</p>
+      </div>
+    </header>
+
+    <!-- Teaser figure. TODO: add figures/crowdbark_map.png (map figure from the paper, Overleaf). -->
+    <section class="content">
+      <figure class="paper-figure">
+        <div class="figure-placeholder">Figure: geographic distribution of CrowdBark videos</div>
+        <figcaption>Geographic distribution of CrowdBark videos. Marker size indicates the number of videos per location on a logarithmic scale.</figcaption>
+      </figure>
+    </section>
+
+    <section class="content">
+      <h2>Abstract</h2>
+      <!-- Abstract copied from latex/main.tex; update when the paper changes. -->
+      <p class="paper-text">
+        We present CrowdBark, a dataset of crowdsourced observations of dog communication instances, contributed by human observers with rich contextual annotations. The problem of data scarcity in animal communication research can be leveraged by lifting corpora that encompass not only videos and audios, but also rich contextual information about the dogs, as provided by experienced human observers in the behavior of each individual. We show how AI models can be used to study this information. As dog communication is multimodal in nature, we present tasks in our dataset that leverage not only the media but also the rich contextual nature of the datasets, and discuss the opportunities and challenges in analyzing such information together with modern AI pipelines.
+      </p>
+    </section>
+
+    <section class="content">
+      <h2>Dataset at a glance</h2>
+      <!-- Counts are being rebuilt; fill these in from the final build. -->
+      <table class="paper-table stats-table">
+        <tbody>
+          <tr><th>Videos</th><td>TBD</td></tr>
+          <tr><th>Distinct dogs</th><td>TBD</td></tr>
+          <tr><th>Countries</th><td>TBD</td></tr>
+          <tr><th>Collection sources</th><td>Google Form (volunteers, facility visits), Prolific</td></tr>
+        </tbody>
+      </table>
+      <p class="paper-text">Each video is annotated by the dog's owner or caretaker with:</p>
+      <ul class="paper-list">
+        <li>Dog profile: breed, age, sex, neuter status</li>
+        <li>Recording context: location, time of day, people and animals present</li>
+        <li>Perceived emotions (multi-label)</li>
+        <li>Free text: the dog's intention, and the scene</li>
+      </ul>
+    </section>
+
+    <section class="content">
+      <h2>Benchmark tasks</h2>
+      <p class="paper-text">Prediction targets derived from the owner annotations, evaluated with frozen audio and video encoders on splits grouped by dog.</p>
+      <table class="paper-table">
+        <thead>
+          <tr><th>Group</th><th>Task</th><th>Type</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dog traits</td><td>Breed type</td><td>single-label</td></tr>
+          <tr><td></td><td>Age</td><td>single-label</td></tr>
+          <tr><td></td><td>Sex</td><td>single-label</td></tr>
+          <tr><td>Recording</td><td>Region</td><td>single-label</td></tr>
+          <tr><td>Clip behavior</td><td>Activity</td><td>single-label</td></tr>
+          <tr><td></td><td>Interaction partner</td><td>single-label</td></tr>
+          <tr><td></td><td>Interaction type</td><td>multi-label</td></tr>
+          <tr><td></td><td>Perceived emotion</td><td>multi-label</td></tr>
+          <tr><td></td><td>Valence</td><td>single-label</td></tr>
+        </tbody>
+      </table>
+      <!-- TODO: results table (macro-F1, best audio / video / audio+video) once the final build is evaluated. -->
+    </section>
+
+    <section class="content" id="bibtex">
+      <h2>BibTeX</h2>
+      <!-- Placeholder entry; replace with the published citation. -->
+      <div class="bibtex-box">
+        <button class="copy-button" type="button" id="copy-bibtex">Copy</button>
+<pre id="bibtex-text">@misc{crowdbark2026,
+  title  = {CrowdBark: A Crowdsourced Multimodal Dataset of Canine
+            Communication with Human-Provided Context},
+  author = {Vega-Hidalgo, {\'A}lvaro and Blanco, Margot and Ibaraki, Katsumi
+            and Abzaliev, Artem and Bergman, Thore and Mihalcea, Rada},
+  year   = {2026},
+  note   = {Under review}
+}</pre>
+      </div>
+    </section>
+
+    <footer>
+      <div class="content">
+        <p><a href="../">CrowdBark project page</a></p>
+      </div>
+      <div class="um-vertical">
+        <img id="um-vertical" src="../img/um-vertical.png" alt="University of Michigan logo">
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('copy-bibtex').addEventListener('click', function () {
+      var btn = this;
+      navigator.clipboard.writeText(document.getElementById('bibtex-text').textContent).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+      });
+    });
+  </script>
+</body>
+
+</html>
